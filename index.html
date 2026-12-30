@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TableTalk is an open-source restaurant website and AI calling-agent prototype for reservations and common customer questions.">
+  <title>TableTalk  Restaurant Website & Calling Agent Prototype</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="TableTalk home">
+      <span class="brand-mark" aria-hidden="true">T</span>
+      <span>TableTalk</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#menu">Menu</a>
+      <a href="#agent">Calling agent</a>
+      <a href="#reserve">Reserve</a>
+      <a href="#about">About</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Open-source prototype for small restaurants</p>
+        <h1 id="hero-title">A restaurant website with a helpful calling agent.</h1>
+        <p class="hero-text">
+          TableTalk helps guests browse the menu, ask common questions, and complete a
+          reservation through a guided conversation — without needing a paid phone system
+          for the prototype.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="#agent">Try the agent</a>
+          <a class="button secondary" href="#menu">View menu</a>
+        </div>
+        <ul class="hero-points" aria-label="Prototype highlights">
+          <li>Reservations</li>
+          <li>Menu & hours</li>
+          <li>Voice-ready demo</li>
+        </ul>
+      </div>
+
+      <aside class="demo-card" aria-label="Demo restaurant summary">
+        <p class="demo-label">Demo restaurant</p>
+        <h2>Saffron Table</h2>
+        <p>Modern Pakistani-inspired comfort food, family seating, and takeaway.</p>
+        <dl>
+          <div><dt>Open</dt><dd>Mon–Sun, 12:00 PM – 11:00 PM</dd></div>
+          <div><dt>Location</dt><dd>12 Garden Avenue, Lahore</dd></div>
+          <div><dt>Phone</dt><dd>+92 300 0000000</dd></div>
+        </dl>
+        <p class="demo-note">Demo details only — replace them with your restaurant’s real information.</p>
+      </aside>
+    </section>
+
+    <section id="menu" class="section" aria-labelledby="menu-title">
+      <div class="section-heading">
+        <p class="eyebrow">Menu</p>
+        <h2 id="menu-title">Popular dishes</h2>
+        <p>Prices are shown in PKR for the demo restaurant.</p>
+      </div>
+      <div id="menu-grid" class="menu-grid" aria-live="polite"></div>
+    </section>
+
+    <section id="agent" class="section agent-section" aria-labelledby="agent-title">
+      <div class="section-heading">
+        <p class="eyebrow">Calling-agent simulator</p>
+        <h2 id="agent-title">Talk to TableTalk</h2>
+        <p>
+          This browser demo simulates the conversation a phone agent would have.
+          Try asking about the menu or say, “I want to book a table.”
+        </p>
+      </div>
+
+      <div class="agent-shell">
+        <div class="agent-toolbar">
+          <div>
+            <strong>TableTalk Agent</strong>
+            <span id="agent-status">Ready</span>
+          </div>
+          <div class="agent-tools">
+            <button id="voice-toggle" class="small-button" type="button" aria-pressed="false">Voice replies: off</button>
+            <button id="reset-agent" class="small-button" type="button">Reset</button>
+          </div>
+        </div>
+
+        <div id="chat-log" class="chat-log" aria-live="polite" aria-label="Conversation with TableTalk agent"></div>
+
+        <div class="quick-prompts" aria-label="Quick prompts">
+          <button type="button" data-prompt="What are your opening hours?">Opening hours</button>
+          <button type="button" data-prompt="Show me popular menu items">Popular dishes</button>
+          <button type="button" data-prompt="I want to book a table">Book a table</button>
+          <button type="button" data-prompt="Do you offer takeaway?">Takeaway?</button>
+        </div>
+
+        <form id="chat-form" class="chat-form">
+          <label class="sr-only" for="chat-input">Message TableTalk agent</label>
+          <input id="chat-input" name="message" type="text" autocomplete="off"
+                 placeholder="Type as if you called the restaurant…" required>
+          <button class="button primary" type="submit">Send</button>
+        </form>
+        <p class="fine-print">
+          Prototype only: reservations are stored in this browser, not sent to a real restaurant.
+        </p>
+      </div>
+    </section>
+
+    <section id="reserve" class="section reserve-section" aria-labelledby="reserve-title">
+      <div class="section-heading">
+        <p class="eyebrow">Reservations</p>
+        <h2 id="reserve-title">Book directly</h2>
+        <p>Prefer a form? Use this direct reservation form instead of the agent.</p>
+      </div>
+
+      <form id="reservation-form" class="reservation-form">
+        <label>
+          Name
+          <input name="name" type="text" autocomplete="name" required placeholder="Your name">
+        </label>
+        <label>
+          Date
+          <input name="date" type="date" required>
+        </label>
+        <label>
+          Time
+          <input name="time" type="time" min="12:00" max="22:30" required>
+        </label>
+        <label>
+          Guests
+          <input name="guests" type="number" min="1" max="20" value="2" required>
+        </label>
+        <label class="wide">
+          Phone (optional)
+          <input name="phone" type="tel" autocomplete="tel" placeholder="+92 …">
+        </label>
+        <button class="button primary wide" type="submit">Save reservation</button>
+        <p id="reservation-message" class="form-message wide" role="status"></p>
+      </form>
+
+      <div id="saved-reservation" class="saved-reservation" hidden></div>
+    </section>
+
+    <section id="about" class="section about-section" aria-labelledby="about-title">
+      <div class="section-heading">
+        <p class="eyebrow">Why TableTalk?</p>
+        <h2 id="about-title">Built for small restaurants</h2>
+      </div>
+      <div class="feature-grid">
+        <article>
+          <h3>Never miss basic questions</h3>
+          <p>Guests can quickly ask about hours, location, menu items, and takeaway.</p>
+        </article>
+        <article>
+          <h3>Guided reservations</h3>
+          <p>The agent collects name, date, time, and guest count one step at a time.</p>
+        </article>
+        <article>
+          <h3>Open and adaptable</h3>
+          <p>Plain HTML, CSS, and JavaScript make the prototype easy to study and extend.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>TableTalk</strong> — an open-source prototype by CodeByAmaan.</p>
+    <p>Demo restaurant details are fictional. Real phone integration is planned as a later phase.</p>
+  </footer>
+
+  <script src="agent-core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
