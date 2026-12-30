@@ -2,6 +2,8 @@
 
 TableTalk is an open-source prototype for small restaurants that want a simple website plus a guided calling-agent experience for reservations and common customer questions.
 
+**Live demo:** https://codebyamaan.github.io/tabletalk-restaurant-agent/
+
 The current version runs entirely in the browser. It simulates the conversation a phone agent would have, so the idea can be tested before adding paid telephony, speech, or AI services.
 
 > Demo note: “Saffron Table”, its menu, address, and phone number are fictional sample data. Replace them before using this for a real restaurant.
