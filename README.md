@@ -35,6 +35,17 @@ python -m http.server 8000
 
 Then visit `http://localhost:8000`.
 
+## Download demo reservations
+
+Use fictional details only. The agent and form save bookings in this browser's
+local storage. Under **Book directly**, use **Download CSV** or **Download JSON**
+to save all bookings, including an older single booking. No data is sent to a
+server. Both exports contain only name, date, time, guests and optional phone.
+The CSV prefixes formula-like text with an apostrophe; use JSON for exact values.
+
+**Clear all reservations** removes the browser copy, not files already downloaded.
+With no bookings the section shows an empty message instead of download buttons.
+
 ## Run the tests
 
 The agent logic is separated into `agent-core.js` so it can be tested with Node.js:
@@ -66,7 +77,7 @@ Many small restaurants miss calls or spend staff time answering the same questio
 - [ ] Add editable restaurant/menu configuration
 - [ ] Add Urdu and Roman Urdu conversation support
 - [ ] Add speech recognition for hands-free demo calls
-- [ ] Add reservation export (CSV/JSON)
+- [x] Add reservation export (CSV/JSON)
 - [ ] Add an admin view for saved reservations
 - [ ] Connect a real backend/database
 - [ ] Integrate telephony for live phone calls

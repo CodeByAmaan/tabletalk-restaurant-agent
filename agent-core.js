@@ -111,6 +111,30 @@
     return Number.isInteger(guests) && guests >= 1 && guests <= 20 ? guests : 0;
   }
 
+  function readReservations(raw) {
+    if (!raw) return [];
+    const saved = JSON.parse(raw);
+    // Older versions saved a single reservation under the same key.
+    return Array.isArray(saved) ? saved : [saved];
+  }
+
+  function exportReservations(reservations, format) {
+    const rows = reservations.map(({ name, date, time, guests, phone = '' }) =>
+      ({ name, date, time, guests, phone }));
+    if (format === 'json') return JSON.stringify(rows, null, 2);
+
+    function csvCell(value) {
+      // Keep user-entered text from being interpreted as a spreadsheet formula.
+      const text = String(value ?? '').replace(/^(?=\s*[=+@-])/, "'");
+      return '"' + text.replace(/"/g, '""') + '"';
+    }
+
+    return [
+      'name,date,time,guests,phone',
+      ...rows.map(row => Object.values(row).map(csvCell).join(','))
+    ].join('\r\n');
+  }
+
   function reservationSummary(reservation) {
     return `${reservation.name}, ${reservation.guests} guest(s), ${reservation.date} at ${reservation.time}` +
       (reservation.phone ? `, phone ${reservation.phone}` : '');
@@ -271,6 +295,8 @@
     parseTimeInput,
     parseGuests,
     reservationSummary,
+    readReservations,
+    exportReservations,
     formatPrice
   };
 });
